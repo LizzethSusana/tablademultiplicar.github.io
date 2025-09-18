@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario Tabla de Multiplicar</title>
+</head>
+<body>
+  <h2>Tabla de Multiplicar</h2>
+  <form id="form">
+    <label for="valor">Ingresa un número (máximo 25): </label>
+    <input type="number" id="valor" name="valor" min="1" max="25" required>
+    <button type="submit">Generar</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let numero = parseInt(document.getElementById("valor").value);
+      let contenedor = document.getElementById("resultado");
+      contenedor.innerHTML = ""; // limpiar resultado previo
+
+      if (numero > 25 || numero < 1 || isNaN(numero)) {
+        contenedor.innerHTML = "<p>Por favor ingresa un número válido (1-25).</p>";
+        return;
+      }
+
+      // Aquí se hace el "Callback Hell"
+      function multiplicar(n, callback) {
+        let resultado = numero * n;
+        callback(resultado);
+      }
+
+      multiplicar(1, function (r1) {
+        contenedor.innerHTML += `<p>${numero} x 1 = ${r1}</p>`;
+        multiplicar(2, function (r2) {
+          contenedor.innerHTML += `<p>${numero} x 2 = ${r2}</p>`;
+          multiplicar(3, function (r3) {
+            contenedor.innerHTML += `<p>${numero} x 3 = ${r3}</p>`;
+            multiplicar(4, function (r4) {
+              contenedor.innerHTML += `<p>${numero} x 4 = ${r4}</p>`;
+              multiplicar(5, function (r5) {
+                contenedor.innerHTML += `<p>${numero} x 5 = ${r5}</p>`;
+                multiplicar(6, function (r6) {
+                  contenedor.innerHTML += `<p>${numero} x 6 = ${r6}</p>`;
+                  multiplicar(7, function (r7) {
+                    contenedor.innerHTML += `<p>${numero} x 7 = ${r7}</p>`;
+                    multiplicar(8, function (r8) {
+                      contenedor.innerHTML += `<p>${numero} x 8 = ${r8}</p>`;
+                      multiplicar(9, function (r9) {
+                        contenedor.innerHTML += `<p>${numero} x 9 = ${r9}</p>`;
+                        multiplicar(10, function (r10) {
+                          contenedor.innerHTML += `<p>${numero} x 10 = ${r10}</p>`;
+                        });
+                      });
+                    });
+                  });
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
